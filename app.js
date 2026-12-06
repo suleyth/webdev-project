@@ -9,13 +9,15 @@ const PORT = 3000;
 
 // instantiate express
 const app = express();
-// Use compression
-app.use(compression());
-// Use caching
-app.use(express.static('public', {
-  maxAge: '1y',
-  immutable: true,
-}));
+// Disabled for dev, will be enabled later
+// 
+// // Use compression
+// app.use(compression());
+// // Use caching
+// app.use(express.static('public', {
+//   maxAge: '1y',
+//   immutable: true,
+// }));
 
 // configure express to use handlebars as templating engine
 app.engine(
