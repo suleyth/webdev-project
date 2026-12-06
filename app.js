@@ -55,14 +55,11 @@ app.set('view engine', 'hbs');
 // where to find all of the view
 app.set('views',  'views');
 
-
 // where to find static files - css, images, js
-
 app.use(express.static('public'));
 
 // home page or home route
 app.get('/', (req, res) => {
-
   // set active for navigation
   state={home:true}
   // set specifics for <head>
@@ -91,6 +88,13 @@ app.get('/shop', (req, res) => {
   // the view loops over it with {{#each products}}
   res.render('shop', { state, head, products });
 });
+
+// About route - just some info
+app.get('/about', (req, res) => {
+  const state = { about: true };
+  const head = { title: 'About us' };
+  res.render('about', { state, head });
+}); 
 
 // product detail route - :id is a route parameter
 // e.g. /product/3 gives req.params.id === '3'
