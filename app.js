@@ -2,11 +2,20 @@
 const express = require('express');
 // load handlebars
 const exphbs = require('express-handlebars');
+// Load compression
+const compression = require('compression');
+
+const PORT = 3000;
 
 // instantiate express
 const app = express();
-
-const PORT = 3000;
+// Use compression
+app.use(compression());
+// Use caching
+app.use(express.static('public', {
+  maxAge: '1y',
+  immutable: true,
+}));
 
 // configure express to use handlebars as templating engine
 app.engine(
