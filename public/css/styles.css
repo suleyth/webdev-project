@@ -1,25 +1,101 @@
-html,
-body {
-    width: 90%;
-    margin: 0 auto;
-    padding: 0px;
-}
-
-nav ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-nav li {
-    display: inline;
-}
-
-p {
-    color: blue;
-}
-
 /* Following the media query values from https://getbootstrap.com/docs/5.2/layout/breakpoints/#media-queries */
 
+/* Root variables */
+:root {
+	--background: #F6F5F4;
+    --background-rgb: 246, 245, 244;
+	--foreground: #241F31;
+    --foreground-rgb: 36, 31, 49;
+	--card: #FBFBFA;
+    --card-rgb: 251, 251, 250;
+	--card-foreground: #241F31;
+    --card-foreground-rgb: 36, 31, 49;
+	--muted-foreground: #393445;
+    --muted-foreground-rgb: 57, 52, 69;
+	--border: #D9D7D9;
+    --border-rgb: 217, 215, 217;
+	--primary: #6100FF;
+    --primary-rgb: 97, 0, 255;
+	--primary-foreground: #FFFFFF;
+    --primary-foreground-rgb: 255, 255, 255;
+	--secondary: #EEE677;
+    --secondary-rgb: 238, 230, 119;
+	--secondary-foreground: #000000;
+    --secondary-foreground-rgb: 0, 0, 0;
+	--accent: #EEE677;
+    --accent-rgb: 238, 230, 119;
+	--accent-foreground: #000000;
+    --accent-foreground-rgb: 0, 0, 0;
+
+    /* Bootstrap theme overrides */
+    --bs-primary: var(--primary);
+    --bs-primary-rgb: var(--primary-rgb);
+    --bs-secondary: var(--secondary);
+    --bs-secondary-rgb: var(--secondary-rgb);
+    --bs-body-color: var(--foreground);
+    --bs-body-color-rgb: var(--foreground-rgb);
+    --bs-body-bg: var(--background);
+    --bs-body-bg-rgb: var(--background-rgb);
+    --bs-border-color: var(--border);
+    --bs-border-color-rgb: var(--border-rgb);
+}
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("/fonts/EBGaramond-VariableFont_wght.ttf");
+}
+@font-face {
+    font-family: "EB Garamond";
+    font-style: italic;
+    src: url("/fonts/EBGaramond-Italic-VariableFont_wght.ttf");
+}
+
+html, body {
+    margin: 0 auto;
+    padding: 0px;
+    font-family: "EB Garamond";
+}
+
+.secondary-fg { 
+    color: var(--secondary-foreground); 
+    background-color: var(--secondary); 
+}
+
+/* Navbar */
+.navbar-brand, .navbar-nav .nav-link {
+	color: var(--primary-foreground);
+}
+.navbar-nav .nav-link {
+	color: var(--primary-foreground);
+	font-size: 1.25rem;
+	padding: .25rem 1rem;
+    font-weight: 600; 
+}
+.nav-link:hover, .navbar-brand:hover { 
+    color: var(--secondary); 
+}
+@media (min-width: 768px) {
+	.navbar-nav .nav-link {
+		font-size: 1.5rem;
+	}
+}
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+.nav-active { 
+    font-weight: 800; 
+    text-decoration: underline; 
+    text-decoration-color: var(--primary-foreground); 
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+/* Hack to make the bootstrap included navbar toggler icon white */
+.navbar-toggler-icon {
+	filter: invert(1);
+}
 /* Hide navbar toggle button when screen is wide enough to display links (Bootstrap md size) */
 @media (min-width: 768px) {
     #mobile-nav-toggler {
