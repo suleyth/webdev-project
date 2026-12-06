@@ -5,6 +5,11 @@ const exphbs = require('express-handlebars');
 // Load compression
 const compression = require('compression');
 
+// Live-reload developer server
+const livereload = require('livereload');
+const connectLivereload = require('connect-livereload');
+
+
 const PORT = 3000;
 
 // instantiate express
@@ -18,6 +23,9 @@ const app = express();
 //   maxAge: '1y',
 //   immutable: true,
 // }));
+// dev-only: auto-reload the browser when views/public change
+livereload.createServer({ extraExts: ['hbs'] }).watch('views', 'public');
+app.use(connectLivereload());
 
 // configure express to use handlebars as templating engine
 app.engine(
