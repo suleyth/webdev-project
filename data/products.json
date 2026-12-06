@@ -1,84 +1,138 @@
 [
   {
     "id": "1",
-    "name": "Morning Blend Coffee",
-    "category": "Coffee",
-    "description": "Smooth medium roast with notes of chocolate and caramel. 250g whole beans.",
-    "price": 12.5,
+    "name": "Love Potion",
+    "category": "Potions",
+    "description": "For that special someone. Use only with given consent.",
+    "price": 35.5,
     "image": "/images/products/product-1.svg",
-    "alt": "Placeholder image for Morning Blend Coffee"
+    "alt": "A blue looking potion marked with a heart"
   },
   {
     "id": "2",
-    "name": "Dark Roast Espresso",
-    "category": "Coffee",
-    "description": "Bold and rich, roasted for espresso machines and moka pots. 250g whole beans.",
-    "price": 13.95,
+    "name": "Magic Mushroom (500g)",
+    "category": "Ingredients",
+    "description": "For that which needs to grow!",
+    "price": 7.95,
     "image": "/images/products/product-2.svg",
-    "alt": "Placeholder image for Dark Roast Espresso"
+    "alt": "A red mushroom with white dots on it"
   },
   {
     "id": "3",
-    "name": "Decaf Colombian",
-    "category": "Coffee",
-    "description": "All the flavour, none of the caffeine. Swiss water processed. 250g ground.",
-    "price": 11.0,
+    "name": "Basil of Truth (2kg)",
+    "category": "Ingredients",
+    "description": "Ethically sourced from local witches.",
+    "price": 22.0,
     "image": "/images/products/product-3.svg",
-    "alt": "Placeholder image for Decaf Colombian"
+    "alt": "Basil leaves"
   },
   {
     "id": "4",
-    "name": "Ethiopian Single Origin",
-    "category": "Coffee",
-    "description": "Light roast with bright citrus and floral notes. 250g whole beans.",
-    "price": 15.5,
+    "name": "Focus Potion",
+    "category": "Potions",
+    "description": "For when you need to cram a big college project in a few days... Oh wait!",
+    "price": 30.5,
     "image": "/images/products/product-4.svg",
-    "alt": "Placeholder image for Ethiopian Single Origin"
+    "alt": "A deep blue looking potion with a flower marker"
   },
   {
     "id": "5",
-    "name": "Ceramic Pour-Over",
-    "category": "Brewing",
-    "description": "Hand-glazed dripper that brews one perfect cup at a time.",
-    "price": 24.0,
+    "name": "Fire Grimoire",
+    "category": "Grimoires",
+    "description": "Contains spells for the Fire Element. Needs an Evocation license.",
+    "price": 65.95,
     "image": "/images/products/product-5.svg",
-    "alt": "Placeholder image for Ceramic Pour-Over"
+    "alt": "A bland looking grimoire"
   },
   {
     "id": "6",
-    "name": "Glass Cafetière",
-    "category": "Brewing",
-    "description": "Classic 8-cup French press with a stainless steel filter.",
-    "price": 29.99,
+    "name": "Ice Grimoire",
+    "category": "Grimoires",
+    "description": "Contains spells for the Ice Element. Needs an Evocation license.",
+    "price": 65.95,
     "image": "/images/products/product-6.svg",
-    "alt": "Placeholder image for Glass Cafetière"
+    "alt": "A bland looking grimoire"
   },
   {
     "id": "7",
-    "name": "Hand Coffee Grinder",
-    "category": "Brewing",
-    "description": "Adjustable ceramic burrs for anything from espresso to cold brew.",
+    "name": "Frog Toes (2kg)",
+    "category": "Ingredients",
+    "description": "For when you need the stew to grow a little stickier.",
     "price": 39.0,
     "image": "/images/products/product-7.svg",
-    "alt": "Placeholder image for Hand Coffee Grinder"
+    "alt": "A frog standing on lilypads"
   },
   {
     "id": "8",
-    "name": "Gooseneck Kettle",
-    "category": "Brewing",
-    "description": "1 litre stovetop kettle with a slim spout for precise pouring.",
-    "price": 34.5,
+    "name": "Flying Potion",
+    "category": "Potions",
+    "description": "Allows the wearer to fly for 20 minutes. Requires a flying licence to operate.",
+    "price": 98.95,
     "image": "/images/products/product-8.svg",
-    "alt": "Placeholder image for Gooseneck Kettle"
+    "alt": "A cyan looking potion marked with a sun symbol"
   },
   {
     "id": "9",
-    "name": "Travel Mug",
-    "category": "Accessories",
-    "description": "Double-walled, leak-proof and keeps coffee hot for 6 hours.",
-    "price": 18.5,
+    "name": "Devil's Horn (1kg)",
+    "category": "Ingredients",
+    "description": "Ethically sourced from local paladins.",
+    "price": 55.79,
     "image": "/images/products/product-9.svg",
-    "alt": "Placeholder image for Travel Mug"
+    "alt": "A red ghost with devil horns"
+  },
+  {
+    "id": "10",
+    "name": "Blessed Cat Fur (500g)",
+    "category": "Ingredients",
+    "description": "Ethically sourced from local clerics.",
+    "price": 30.79,
+    "image": "/images/products/product-10.svg",
+    "alt": "A cute tabby cat"
+  },
+  {
+    "id": "11",
+    "name": "Orb of Wisdom",
+    "category": "Orbs",
+    "description": "Comes with OrbVPN pre-installed.",
+    "price": 119.99,
+    "image": "/images/products/product-11.svg",
+    "alt": "A blue orb of wisdom"
+  },
+  {
+    "id": "12",
+    "name": "Orb of Divination",
+    "category": "Orbs",
+    "description": "Comes with OrbVPN pre-installed.",
+    "price": 119.99,
+    "image": "/images/products/product-12.svg",
+    "alt": "A white orb of divination"
+  },
+  {
+    "id": "13",
+    "name": "Health Potion Pack (x4)",
+    "category": "Potions",
+    "description": "For adventurers that need to save up!",
+    "price": 99.99,
+    "image": "/images/products/product-13.svg",
+    "alt": "A green looking potion marked with a tree symbol"
+  },
+  {
+    "id": "14",
+    "name": "Gestalt Wood (250kg)",
+    "category": "Ingredients",
+    "description": "For crafting the best staffs.",
+    "price": 79.99,
+    "image": "/images/products/product-14.svg",
+    "alt": "A gestalt wood trunk"
+  },
+  {
+    "id": "15",
+    "name": "Grimoire of the Dark Arts",
+    "category": "Grimoires",
+    "description": "Definitely not the Necronomicon. Don't tell the Magisterium.",
+    "price": 499.99,
+    "image": "/images/products/product-15.svg",
+    "alt": "An ominous looking purple grimoire"
   }
 
 ]
