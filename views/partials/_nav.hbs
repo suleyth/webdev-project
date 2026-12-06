@@ -1,16 +1,25 @@
 
-<nav class="navbar bg-body-tertiary">
-     <ul class="container-fluid navbar-nav">
-          <a class="navbar-brand" href="#">
+<nav class="navbar navbar-expand-md bg-body-tertiary">
+     <div class="container-fluid">
+          <a class="navbar-brand d-inline-block" href="/">
                <img src="/images/logo.png" alt="Logo" width="32" height="32" class="d-inline-block align-text-top">
                Witch Shop
           </a>
+          <button class="navbar-toggler d-inline-block" id="mobile-nav-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav" aria-controls="navbar-nav" aria-expanded="false" aria-label="Toggle navigation">
+               {{!-- Bootstrap icon --}}
+               <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-nav">
+               {{!-- Scrollable navbar (from https://getbootstrap.com/docs/5.3/components/navbar/#scrolling) --}}
+               <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll p-2" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item"><a class="p-2 nav-link {{#if state.home}}active{{/if}}" href="/">Home</a></li>     
+                    <li class="nav-item"><a class="p-2 nav-link {{#if state.contact}}active{{/if}}" href="/contact">Contact</a></li>
+                    <li class="nav-item"><a class="p-2 nav-link {{#if state.about}}active{{/if}}" href="/about">About Us</a></li>
+                    <li class="nav-item"><a class="p-2 nav-link {{#if state.shop}}active{{/if}}" href="/shop">Shop</a></li>
 
-          <li ><a  class='{{#if state.home}}active{{/if}}' href='/'>Home</a></li>     
-          <li><a class='{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
-          <li><a class='{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
-
-          {{!-- cart.js puts the number of items into data-cart-count --}}
-          <li><a class='{{#if state.cart}}active{{/if}}' href='/cart'>Cart (<span data-cart-count>0</span>)</a></li>
-     </ul>
+                    {{!-- cart.js puts the number of items into data-cart-count --}}
+                    <li class="nav-item"><a class="p-2 nav-link {{#if state.cart}}active{{/if}}" href="/cart">Cart (<span data-cart-count>0</span>)</a></li>
+               </ul>
+          </div>
+     </div>
 </nav>

@@ -12,25 +12,17 @@ nav ul {
 
 nav li {
     display: inline;
-
-}
-
-.active {
-    color: white;
-    background-color: green;
-    padding: 0.5em;
-}
-
-nav ul li a:hover {
-    color: white;
-    background-color: rgb(100, 0, 27);
 }
 
 p {
     color: blue;
 }
 
+/* Following the media query values from https://getbootstrap.com/docs/5.2/layout/breakpoints/#media-queries */
 
-
-
-
+/* Hide navbar toggle button when screen is wide enough to display links (Bootstrap md size) */
+@media (min-width: 768px) {
+    #mobile-nav-toggler {
+        display: none !important;
+    }
+}
