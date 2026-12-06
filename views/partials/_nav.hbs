@@ -1,11 +1,16 @@
 
-<nav>
-     <ul>
+<nav class="navbar bg-body-tertiary">
+     <ul class="container-fluid navbar-nav">
+          <a class="navbar-brand" href="#">
+               <img src="/images/logo.png" alt="Logo" width="32" height="32" class="d-inline-block align-text-top">
+               Witch Shop
+          </a>
+
           <li ><a  class='{{#if state.home}}active{{/if}}' href='/'>Home</a></li>     
           <li><a class='{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
           <li><a class='{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
+
           {{!-- cart.js puts the number of items into data-cart-count --}}
           <li><a class='{{#if state.cart}}active{{/if}}' href='/cart'>Cart (<span data-cart-count>0</span>)</a></li>
-
      </ul>
 </nav>
