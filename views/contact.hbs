@@ -1,6 +1,66 @@
 
 <h1>Contact</h1>
-<p>This is content on the contact page.</p>
 
-<img src="/images/contact.png" alt="A witch flying on a curly spiral broomstick!"/>
+<form action="https://httpbin.org/post" method="post">
+    <fieldset class="mb-2">
+        <legend>Contact details:</legend>
+        <div class="form-floating mb-2">
+            <input type="text" class="form-control" id="fname" name="fname" placeholder="Gegs"/>
+            <label for="fname" >First Name</label>
+        </div>
+        <div class="form-floating mb-2">
+            <input type="text" class="form-control" id="lname" name="lname" placeholder="Gargal"/>
+            <label for="lname">Last Name</label>
+        </div>
+        <div class="form-floating mb-2">
+            <input type="email" class="form-control" id="email" name="email" placeholder="gegs.gargal@witchmail.com"/>
+            <label for="email">Email Address</label>
+        </div>
+        <div class="form-floating">
+            <select class="form-select" id="occupation" name="occupation" aria-label="Select your occupation">
+                <option value="other">Other</option>
+                <option value="student_magisterium">Student (Magisterium)</option>
+                <option value="student_selftaught">Student (Self-taught)</option>
+                <option value="teacher">Teacher</option>
+                <option value="magister">Magister</option>
+                <option value="unemployed">Unemployed</option>
+            </select>
+            <label for="occupation">Occupation</label>
+        </div>
+    </fieldset>
+    <fieldset class="mb-3">
+        <legend>Query type:</legend>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="qt_products" name="query_details" value="Products">
+            <label class="form-check-label" for="qt_products">Products</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="qt_magicsupport" name="query_details" value="Magic Support">
+            <label class="form-check-label" for="qt_magicsupport">Magic Support</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="qt_orbvpn" name="query_details" value="OrbVPN">
+            <label class="form-check-label" for="qt_orbvpn">OrbVPN</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="qt_business" name="query_details" value="Business">
+            <label class="form-check-label" for="qt_business">Business</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="qt_misc" name="query_details" value="Miscellaneous">
+            <label class="form-check-label" for="qt_misc">Miscellaneous</label>
+        </div>
+    </fieldset>
+    <fieldset class="mb-3">
+        <div class="form-floating">
+            <textarea name="message" id="message" class="form-control" style="height:7.5vh;" placeholder="Message..."></textarea>
+            <label for="message">Message</label>
+        </div>
+    </fieldset>
+    <button type="submit" class="btn btn-primary mb-3">Submit</button>
+</form>
+
+<hr class="mb-4">
+
+<img class="img-fluid rounded mx-auto" src="/images/contact.png" alt="A witch flying on a curly spiral broomstick!"/>
 <p>We will answer your query in 2-4 flying days.</p>
