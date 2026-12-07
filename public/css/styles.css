@@ -56,6 +56,19 @@ html, body {
     font-family: "EB Garamond";
 }
 
+p, li {
+    font-size: 1.5rem;
+}
+
+a {
+    color: var(--primary);
+    transition: 0.1s;
+}
+a:hover {
+    color: var(--secondary);
+    transition: 0.1s;
+}
+
 .secondary-fg { 
     color: var(--secondary-foreground); 
     background-color: var(--secondary); 
