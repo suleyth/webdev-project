@@ -1,14 +1,21 @@
+<h1>Shop</h1>
 
-  <h1>Shop</h1>
-
-  {{#each products}}
-    <article>
-      <img src="{{image}}" alt="{{alt}}" width="300">
-      <h2>{{name}}</h2>
-      <p>Product ID: {{id}}</p>
-      <p>Category: {{category}}</p>
-{{!-- note euro is a helper function that formats the price as a euro currency string --}}
-      <p>Price: {{euro price}}</p>
-      <button type="button" data-add-to-cart="{{id}}">Add to cart</button>
-    </article>
-  {{/each}}
+<div class="container text-center">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 gx-3 align-items-start">
+    {{#each products}}
+        <div class="col">
+            <article class="card h-100 shadow-sm product-card">
+                <img src="{{image}}" alt="{{alt}}" class="card-img-top mx-auto float-start d-inline" width="200px" height="200px">
+                <div class="card-body">
+                    <hr>
+                    <a href="/product/{{id}}"><h2 class="card-title">{{name}}</h2></a>
+                    <p>Category: {{category}}</p>
+                    <button class="btn btn-primary mx-2" type="button" data-add-to-cart="{{id}}">Add to cart</button>
+                    {{!-- note euro is a helper function that formats the price as a euro currency string --}}
+                    <p class="d-inline fw-bold fs-5">{{euro price}}</p>
+                </div>
+            </article>
+        </div>
+    {{/each}}
+    </div>
+</div>

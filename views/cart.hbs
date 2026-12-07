@@ -1,7 +1,8 @@
+<h1>Your cart</h1>
 
-  <h1>Your cart</h1>
-  <div id="cart-items"></div>
-
-{{!-- because the cart is stored in the browser, 
-not on the server. cart.js finds id="cart-items" 
-and builds the cart’s HTML inside it. --}}
+<div class="container text-center">
+    {{!-- cart.js finds id="cart-items" and builds the cart’s HTML inside it. --}}
+    <div id="cart-items" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 align-items-start"></div>
+    {{!-- Same with this. --}}
+    <div id="cart-summary"></div>
+</div>
