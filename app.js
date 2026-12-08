@@ -129,6 +129,20 @@ app.get('/checkout', (req, res) => {
   res.render('checkout', { state, head });
 });
 
+// register route
+app.get('/register', (req, res) => {
+  const state = {}
+  const head = { title: 'Register' };
+  res.render('register', { state, head });
+})
+
+// login route
+app.get('/login', (req, res) => {
+  const state = {}
+  const head = { title: 'Log In' };
+  res.render('login', { state, head });
+})
+
 
 // sends the product list as JSON so cart.js can look up
 // names, prices and images for the ids stored in the cart

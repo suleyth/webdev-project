@@ -1,15 +1,18 @@
-// cart.js - a simple shopping cart that lives in the browser's localStorage.
+// main.js - Contains:
+// - a simple shopping cart that lives in the browser's localStorage.
 //
 // The cart is saved as a list of { id, qty } objects, for example:
 //   [ { "id": "1", "qty": 2 }, { "id": "4", "qty": 1 } ]
 // Only ids and quantities are stored. Names, prices and images are looked
 // up from /api/products, so they always match products.json.
 //
-// You do NOT need to change this file to style your cart.
-// To change how a cart row looks, edit cartItemHTML() and cartSummaryHTML()
-// below, or just style the class names they use in your CSS.
+// - An extremely insecure login/register system that also lives in localStorage.
 
 const CART_KEY = 'cart';
+// stores registered accounts
+const ACCOUNTS_KEY = 'accounts';
+// Stores the username of the currently logged in account or `null` if no account is logged in
+const SESSION_KEY = 'session';
 
 // ---------- HTML templates: change these to restyle the cart page ----------
 
@@ -39,14 +42,18 @@ function cartItemHTML(product, qty) {
 
 function checkoutItemHTML(product, qty) {
     return `
-    <li class="list-group-item d-flex p-2 justify-content-evenly">
-        <img src=${product.image} alt=${product.alt} class="img img-thumbnail d-inline " width="64px" height="64px">
-        <a href="/product/${product.id}">${product.name}</a>
-            <p class="d-inline fs-5 flex-fill"><strong>${euro(product.price)}</strong> each (x${qty})</p>
-            <p class="d-inline fs-5 flex-fill">Total: <strong>${euro(product.price * qty)}</strong></p>
-            <button type="button" class="btn btn-secondary d-inline" data-remove="${product.id}">
-            Remove <span class="visually-hidden">${product.name}</span>
+    <li class="list-group-item d-flex align-items-center gap-2 p-2">
+        <img src="${product.image}" alt="${product.alt}" class="img-thumbnail" width="64" height="64">
+        <div class="flex-grow-1">
+            <a href="/product/${product.id}" class="d-block fw-bold text-break">${product.name}</a>
+            <span class="fs-6">${euro(product.price)} each (×${qty})</span>
+        </div>
+        <div class="text-end">
+            <div class="fs-5">Total: <strong>${euro(product.price * qty)}</strong></div>
+            <button type="button" class="btn btn-sm btn-secondary" data-remove="${product.id}">
+                Remove <span class="visually-hidden">${product.name}</span>
             </button>
+        </div>
     </li>
     `;
 }
@@ -119,6 +126,84 @@ function clearCart() {
 // total number of items, e.g. 2 coffees + 1 mug = 3
 function cartCount() {
     return getCart().reduce((sum, i) => sum + i.qty, 0);
+}
+
+// ---------- login/register ----------
+
+function getSession() {
+    try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
+    } catch (error) {
+        // assume no one logged in
+        return null;
+    }
+}
+
+function saveSession(loggedInUser) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(loggedInUser));
+}
+
+function getAccounts() {
+    try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {};
+    } catch (error) {
+        // the saved data was broken, so start again with an empty accounts value
+        return {};
+    }
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+}
+
+// register button handler
+function onclickRegister() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    let msg = document.getElementById("register-msg")
+    let accounts = getAccounts();
+    if (!username || !password) {
+        msg.innerHTML = `<p class="error">Please fill in both fields.</p>`;
+        return;
+    }
+
+    if (accounts[username] !== undefined) {
+        msg.innerHTML = `<p class="error">There is already an account with that username.</p>`;
+        return;
+    }
+    accounts[username] = password;
+    saveAccounts(accounts);
+    msg.innerHTML = `<p>Registered user "${username}" correctly. You can <a href="/login>log in</a> now.</p>`
+}
+
+// Log in button handler
+function onclickLogin() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    let msg = document.getElementById("login-msg")
+    if (!username || !password) {
+        msg.innerHTML = `<p class="error">Please fill in both fields.</p>`;
+        return;
+    }
+
+    let accounts = getAccounts();
+    let session = getSession();
+    if (session !== null) {
+        msg.innerHTML = `<p>Already logged in as "${session}". New log in will override.</p>`
+    }
+
+    if (accounts[username] === undefined) {
+        msg.innerHTML = `<p class="error">There is no account registered with that username. <a href="/register">Register first.</a></p>`;
+        return;
+    }
+    if (accounts[username] !== password) {
+        msg.innerHTML = `<p class="error">Invalid password.</p>`;
+        return;
+    }
+
+    // otherwise, log in succesful
+    saveSession(username);
+    msg.innerHTML = `<p>Log in succesful.</p>`;
 }
 
 // ---------- updating the page ----------
@@ -197,6 +282,38 @@ async function renderCheckout() {
         `<p>Total: <strong>${euro(total)}</strong></p>`;
 }
 
+function renderCheckoutActions() {
+    const div = document.getElementById('checkout-actions');
+    let session = getSession();
+
+    if (session !== null) {
+        div.innerHTML = `
+        <form>
+        <div class="form-floating mb-2">
+            <input type="text" class="form-control" id="address1" name="address1" placeholder="Witch Street" required aria-required="true"/>
+            <label for="address1">Address Line 1</label>
+        </div>
+        <div class="form-floating mb-2">
+            <input type="text" class="form-control" id="address2" name="address2" placeholder="G43 ÑA45" required aria-required="true"/>
+            <label for="address2">Address Line 2</label>
+        </div>
+        <div class="form-floating mb-2">
+            <input type="text" class="form-control" id="creditcard" name="creditcard" placeholder="nope" required aria-required="true"/>
+            <label for="address2">All your credit card information</label>
+            <p class="fs-5">(don't worry you can trust us with your credit card)</p>
+        </div>
+        <button type="button" class="btn btn-primary mb-3">Purchase</button>
+    </form>
+        `;
+    } else {
+        div.innerHTML = `
+        <p>You are not logged in.</p>
+        <a href="/login"><button class="btn btn-primary mb-3">Log In</button></a>
+        <a href="/register"><button class="btn btn-primary mb-3">Register</button></a>
+        `;
+    }
+}
+
 // ---------- listening for clicks and changes ----------
 
 // one click listener for the whole page. It checks what was clicked.
@@ -249,4 +366,7 @@ if (document.getElementById('cart-items')) {
 }
 if (document.getElementById('checkout-items')) {
     renderCheckout();
+}
+if (document.getElementById('checkout-actions')) {
+    renderCheckoutActions();
 }
