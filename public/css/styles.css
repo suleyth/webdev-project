@@ -41,6 +41,11 @@
 }
 .btn-primary {
     --bs-btn-bg: var(--primary);
+    --bs-btn-hover-bg: var(--secondary);
+}
+
+.btn-primary:hover {
+    color: var(--secondary-foreground);
 }
 
 @font-face {
