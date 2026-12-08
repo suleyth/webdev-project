@@ -26,6 +26,7 @@
     --accent-rgb: 238, 230, 119;
 	--accent-foreground: #000000;
     --accent-foreground-rgb: 0, 0, 0;
+	--secondary-lighter: #e7e291;
 
     /* Bootstrap theme overrides */
     --bs-primary: var(--primary);
@@ -42,8 +43,9 @@
 .btn-primary {
     --bs-btn-bg: var(--primary);
     --bs-btn-hover-bg: var(--secondary);
+    --bs-btn-active-bg: var(--secondary-lighter);
+    --bs-btn-active-color: var(--secondary-foreground);
 }
-
 .btn-primary:hover {
     color: var(--secondary-foreground);
 }
