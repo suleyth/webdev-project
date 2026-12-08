@@ -115,7 +115,7 @@ app.get('/product/:id', (req, res) => {
 });
 
 // cart route - the page itself is mostly empty;
-// public/js/cart.js fills it in from localStorage in the browser
+// public/js/main.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
   const head = { title: 'Your cart' };
