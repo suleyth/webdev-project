@@ -37,6 +37,20 @@ function cartItemHTML(product, qty) {
     </div>`;
 }
 
+function checkoutItemHTML(product, qty) {
+    return `
+    <li class="list-group-item d-flex p-2 justify-content-evenly">
+        <img src=${product.image} alt=${product.alt} class="img img-thumbnail d-inline " width="64px" height="64px">
+        <a href="/product/${product.id}">${product.name}</a>
+            <p class="d-inline fs-5 flex-fill"><strong>${euro(product.price)}</strong> each (x${qty})</p>
+            <p class="d-inline fs-5 flex-fill">Total: <strong>${euro(product.price * qty)}</strong></p>
+            <button type="button" class="btn btn-secondary d-inline" data-remove="${product.id}">
+            Remove <span class="visually-hidden">${product.name}</span>
+            </button>
+    </li>
+    `;
+}
+
 // HTML for the total at the bottom of the cart
 function cartSummaryHTML(total) {
     return `
@@ -152,6 +166,37 @@ async function renderCart() {
     summary.innerHTML = cartSummaryHTML(total);
 }
 
+// build the checkout page from what is in localStorage. Very similar to renderCart
+async function renderCheckout() {
+    const container = document.getElementById('checkout-items');
+    const cart = getCart();
+    if (cart.length === 0) {
+        container.innerHTML = `<p>No items in cart. Add some from the <a href="/shop">shop</a>?~</p>`;
+        return;
+    }
+
+    // get the full product details from the server
+    const response = await fetch('/api/products');
+    const products = await response.json();
+
+    // Render checkout page
+    let rows = '';
+    let total = 0;
+    cart.forEach((item) => {
+        const product = products.find((p) => p.id === item.id);
+        if (product) {
+            rows += checkoutItemHTML(product, item.qty);
+            total += product.price * item.qty;
+        }
+    });
+
+    // Update container
+    container.innerHTML = `<ul class="list-group list-group-flush"  style="width: 100%">${rows}</ul>`;
+    // Update summary
+    document.getElementById('checkout-summary').innerHTML = 
+        `<p>Total: <strong>${euro(total)}</strong></p>`;
+}
+
 // ---------- listening for clicks and changes ----------
 
 // one click listener for the whole page. It checks what was clicked.
@@ -200,4 +245,7 @@ document.addEventListener('change', async (event) => {
 updateCartCount();
 if (document.getElementById('cart-items')) {
     renderCart();
+}
+if (document.getElementById('checkout-items')) {
+    renderCheckout();
 }
