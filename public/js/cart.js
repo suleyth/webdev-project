@@ -221,6 +221,7 @@ document.addEventListener('click', (event) => {
     if (removeButton) {
         removeFromCart(removeButton.dataset.remove);
         renderCart();
+        renderCheckout();
     }
 });
 
