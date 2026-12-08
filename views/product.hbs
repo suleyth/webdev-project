@@ -1,10 +1,15 @@
-
-  <article>
-    <img src="{{product.image}}" alt="{{product.alt}}" width="400">
-    <h1>{{product.name}}</h1>
-    <p>Category: {{product.category}}</p>
-    <p>{{product.description}}</p>
-    <p>Price: {{euro product.price}}</p>
-    <button type="button" data-add-to-cart="{{product.id}}">Add to cart</button>
-    <p data-cart-message aria-live="polite"></p>
-  </article>
+<article class="card h-100 shadow-sm product-card m-5">
+    <img src="{{product.image}}" alt="{{product.alt}}" class="card-img-top mx-auto float-start d-inline" width="200px" height="200px">
+    <div class="card-body">
+        <hr>
+        <a href="/product/{{product.id}}">
+            <h2 class="card-title">{{product.name}}</h2>
+        </a>
+        <p>Category: {{product.category}}</p>
+        <p>{{product.description}}</p>
+        <button class="btn btn-primary mx-2" type="button" data-add-to-cart="{{id}}">Add to cart</button>
+        {{!-- note euro is a helper function that formats the price as a euro currency string --}}
+        <p class="d-inline fw-bold fs-5">{{euro product.price}}</p>
+        <p data-cart-message aria-live="polite"></p>
+    </div>
+</article>
