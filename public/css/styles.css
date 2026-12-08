@@ -39,6 +39,9 @@
     --bs-border-color: var(--border);
     --bs-border-color-rgb: var(--border-rgb);
 }
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+}
 
 @font-face {
     font-family: "EB Garamond";
