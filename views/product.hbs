@@ -7,7 +7,7 @@
         </a>
         <p>Category: {{product.category}}</p>
         <p>{{product.description}}</p>
-        <button class="btn btn-primary mx-2" type="button" data-add-to-cart="{{id}}">Add to cart</button>
+        <button class="btn btn-primary mx-2" type="button" data-add-to-cart="{{product.id}}">Add to cart</button>
         {{!-- note euro is a helper function that formats the price as a euro currency string --}}
         <p class="d-inline fw-bold fs-5">{{euro product.price}}</p>
         <p data-cart-message aria-live="polite"></p>
