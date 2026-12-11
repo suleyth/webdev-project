@@ -1,3 +1,5 @@
+{{!-- This partial is used for modern images. The browser picks the supported format automatically and loads lower resolution images based on the media query. --}}
+{{!-- This is only used for raster images and not SVG files since those are small enough and work on any size. --}}
 <picture>
     <source type="image/webp" srcset="/images/{{name}}.webp">
     <source media="(max-width: 768px)" type="image/webp" srcset="/images/smaller/{{name}}.webp">
