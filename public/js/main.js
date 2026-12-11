@@ -27,8 +27,8 @@ function cartItemHTML(product, qty) {
                 <a href="/product/${product.id}"><h2>${product.name}</h2></a>
                 <p>Category: ${product.category}</p>
                 <p class="d-inline fs-5"><strong>${euro(product.price)}</strong> each</p>
-                <label for="qty-${product.id}"></label>
-                <input type="number" class="form-control form-control-sm w-auto d-inline" id="qty-${product.id}" min="1" max="999"
+                <label for="qty-${product.id}" style="display: none;">Quantity</label>
+                <input id="qty-${product.id}" name="qty-${product.id}" type="number" class="form-control form-control-sm w-auto d-inline" id="qty-${product.id}" min="1" max="999"
                     value="${qty}" data-qty="${product.id}">
                 <hr>
                 <p class="fs-5">Total: <strong>${euro(product.price * qty)}</strong></p>
@@ -306,7 +306,7 @@ function renderCheckoutActions() {
             </div>
             <div class="form-floating mb-2">
                 <input type="text" class="form-control" id="creditcard" name="creditcard" placeholder="nope" required aria-required="true"/>
-                <label for="address2">All your credit card information</label>
+                <label for="creditcard">All your credit card information</label>
                 <p class="fs-5">(don't worry you can trust us with your credit card)</p>
             </div>
             <button type="button" class="btn btn-primary mb-3" onclick="onclickPurchase()">Purchase</button>
