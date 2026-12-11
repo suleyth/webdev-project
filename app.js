@@ -54,7 +54,7 @@ app.get('/', (req, res) => {
   // set active for navigation
   state={home:true}
   // set specifics for <head>
-  head={title: "Home - Week 1"}
+  head={title: "Home | witchshop"}
   // pass object to to render in "index"
   res.render('index', {state, head});
   // send this to terminal where node app is running
@@ -65,7 +65,7 @@ app.get('/', (req, res) => {
 // contact route
 app.get('/contact', (req, res) => {
     state={contact : true}
-    head={title:"Contact - Week 1"}
+    head={title:"Contact | witchshop"}
     res.render('contact', { state, head});
     console.log('contact')
   });
@@ -74,7 +74,7 @@ app.get('/contact', (req, res) => {
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
-  const head = { title: 'Shop' };
+  const head = { title: 'Shop | witchshop' };
   // pass the whole products array to the "shop" view
   // the view loops over it with {{#each products}}
   res.render('shop', { state, head, products });
@@ -95,13 +95,13 @@ app.get('/product/:id', (req, res) => {
 
   // no match - send a 404 page instead
   if (!product) {
-    const head = { title: 'Product not found' };
+    const head = { title: 'Product not found | witchshop' };
     return res.status(404).render('404', { head });
   }
 
  // const state = { shop: true };
  const state = {}
-  const head = { title: product.name };
+  const head = { title: `${product.name} | witchshop` };
   res.render('product', { state, head, product });
 });
 
@@ -109,28 +109,28 @@ app.get('/product/:id', (req, res) => {
 // public/js/main.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart' };
+  const head = { title: 'Your cart | witchshop' };
   res.render('cart', { state, head });
 });
 
 // checkout route - a starting point for your checkout form
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout' };
+  const head = { title: 'Checkout | witchshop' };
   res.render('checkout', { state, head });
 });
 
 // register route
 app.get('/register', (req, res) => {
   const state = {}
-  const head = { title: 'Register' };
+  const head = { title: 'Register | witchshop' };
   res.render('register', { state, head });
 })
 
 // login route
 app.get('/login', (req, res) => {
   const state = {}
-  const head = { title: 'Log In' };
+  const head = { title: 'Log In | witchshop' };
   res.render('login', { state, head });
 })
 
