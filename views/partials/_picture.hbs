@@ -1,0 +1,6 @@
+<picture>
+    <source type="image/webp" srcset="/images/{{name}}.webp">
+    <source media="(max-width: 768px)" type="image/webp" srcset="/images/smaller/{{name}}.webp">
+    <source media="(max-width: 768px)" srcset="/images/smaller/{{name}}.png">
+    <img class="img-fluid img-thumbnail partial-size rounded mx-auto d-block" src="/images/{{name}}.png" alt="{{alt}}" {{#if lazy}}lazy{{/if}} {{#if highpriority}}fetchpriority="high"{{/if}}>
+</picture>

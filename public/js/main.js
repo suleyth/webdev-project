@@ -21,7 +21,7 @@ function cartItemHTML(product, qty) {
     return `
     <div class="col">
         <article class="card h-100 shadow-sm product-card">
-            <img src="${product.image}" alt="${product.alt}" class="card-img-top mx-auto float-start d-inline" width="200px" height="200px">
+            <img src="${product.image}" alt="${product.alt}" class="card-img-top mx-auto float-start d-inline" width="200" height="200" lazy>
             <div class="card-body">
                 <hr>
                 <a href="/product/${product.id}"><h2>${product.name}</h2></a>
@@ -43,7 +43,7 @@ function cartItemHTML(product, qty) {
 function checkoutItemHTML(product, qty) {
     return `
     <li class="list-group-item d-flex align-items-center gap-2 p-2">
-        <img src="${product.image}" alt="${product.alt}" class="img-thumbnail" width="64" height="64">
+        <img src="${product.image}" alt="${product.alt}" class="img-thumbnail" width="64" height="64" lazy>
         <div class="flex-grow-1">
             <a href="/product/${product.id}" class="d-block fw-bold text-break">${product.name}</a>
             <span class="fs-6">${euro(product.price)} each (×${qty})</span>

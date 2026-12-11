@@ -5,7 +5,7 @@
     {{#each products}}
         <div class="col">
             <article class="card h-100 shadow-sm product-card">
-                <img src="{{image}}" alt="{{alt}}" class="card-img-top mx-auto float-start d-inline" width="200px" height="200px">
+                <img src="{{image}}" alt="{{alt}}" class="card-img-top mx-auto float-start d-inline" width="200" height="200" lazy>
                 <div class="card-body">
                     <hr>
                     <a href="/product/{{id}}"><h2 class="card-title">{{name}}</h2></a>

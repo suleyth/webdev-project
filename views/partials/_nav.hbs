@@ -2,7 +2,12 @@
 <nav class="navbar navbar-expand-md bg-primary">
      <div class="container-fluid">
           <a class="navbar-brand d-inline-block fs-2" href="/">
-               <img src="/images/logo.png" alt="Logo" width="32px" height="32px" class="d-inline-block">
+               <picture>
+                    <source type="image/webp" srcset="/images/logo.webp">
+                    <source media="(max-width: 768px)" type="image/webp" srcset="/images/smaller/logo.webp">
+                    <source media="(max-width: 768px)" srcset="/images/smaller/logo.png">
+                    <img class="d-inline-block" src="/images/logo.png" width="32" height="32" alt="" fetchpriority="high">
+               </picture>
                Witch Shop
           </a>
           <button class="navbar-toggler d-inline-block" id="mobile-nav-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav" aria-controls="navbar-nav" aria-expanded="false" aria-label="Toggle navigation">
