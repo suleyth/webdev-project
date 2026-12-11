@@ -6,6 +6,7 @@
   },
   "devDependencies": {
     "connect-livereload": "^0.6.1",
+    "esbuild": "^0.28.2",
     "livereload": "^0.10.3"
   }
 }
