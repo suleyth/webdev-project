@@ -100,12 +100,12 @@ a:hover {
     background-color: var(--secondary); 
 }
 
-/* Images take up more of the screen on smaller screens */
-.small-img {
+/* The element takes up more of the screen on smaller screens */
+.partial-size {
     width: 90%;
 }
 @media (min-width: 768px) {
-	.small-img {
+	.partial-size {
 	    width: 60%;
 	}
 }
