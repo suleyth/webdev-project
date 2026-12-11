@@ -60,6 +60,10 @@
     src: url("/fonts/EBGaramond-Italic-VariableFont_wght.ttf");
 }
 
+.lighter-bg {
+    background-color: var(--primary-foreground);
+}
+
 html, body {
     margin: 0 auto;
     padding: 0px;
@@ -98,6 +102,19 @@ a:hover {
 .secondary-fg { 
     color: var(--secondary-foreground); 
     background-color: var(--secondary); 
+}
+
+/* Ensure the footer is stuck at the bottom of the page */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    margin-bottom: 5rem;
+}
+footer {
+    margin-top: auto;
 }
 
 /* Navbar */
