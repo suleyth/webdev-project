@@ -65,6 +65,9 @@ html, body {
     padding: 0px;
     font-family: "EB Garamond";
 }
+.small-img {
+    width: 50%;
+}
 
 p, li {
     font-size: 1.5rem;
@@ -136,5 +139,13 @@ a:hover {
 @media (min-width: 768px) {
     #mobile-nav-toggler {
         display: none !important;
+    }
+}
+/* As the screen gets wider, checkout items should not take up all of it */
+@media (min-width: 768px) {
+    .checkout {
+        width: 65%;
+        margin-left: auto;
+        margin-right: auto;
     }
 }

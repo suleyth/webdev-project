@@ -173,7 +173,7 @@ function onclickRegister() {
     }
     accounts[username] = password;
     saveAccounts(accounts);
-    msg.innerHTML = `<p>Registered user "${username}" correctly. You can <a href="/login>log in</a> now.</p>`
+    msg.innerHTML = `<p>Registered user "${username}" correctly. You can <a href="/login">log in</a> now.</p>`
 }
 
 // Log in button handler
@@ -203,7 +203,13 @@ function onclickLogin() {
 
     // otherwise, log in succesful
     saveSession(username);
-    msg.innerHTML = `<p>Log in succesful.</p>`;
+    msg.innerHTML = `<p>Log in succesful. <a href="/checkout">Back to checkout</a> </p>`;
+}
+
+// Purchase button handler
+function onclickPurchase() {
+    const el = document.getElementById("checkout-status")
+    el.innerHTML = `<p>Purchase completed! Items are usually shipped in 3~4 flying days. Thank you!</p>`
 }
 
 // ---------- updating the page ----------
@@ -288,22 +294,23 @@ function renderCheckoutActions() {
 
     if (session !== null) {
         div.innerHTML = `
-        <form>
-        <div class="form-floating mb-2">
-            <input type="text" class="form-control" id="address1" name="address1" placeholder="Witch Street" required aria-required="true"/>
-            <label for="address1">Address Line 1</label>
-        </div>
-        <div class="form-floating mb-2">
-            <input type="text" class="form-control" id="address2" name="address2" placeholder="G43 ÑA45" required aria-required="true"/>
-            <label for="address2">Address Line 2</label>
-        </div>
-        <div class="form-floating mb-2">
-            <input type="text" class="form-control" id="creditcard" name="creditcard" placeholder="nope" required aria-required="true"/>
-            <label for="address2">All your credit card information</label>
-            <p class="fs-5">(don't worry you can trust us with your credit card)</p>
-        </div>
-        <button type="button" class="btn btn-primary mb-3">Purchase</button>
-    </form>
+        <h3>Please enter your shipping address and payment details!</h3>
+        <form class="checkout">
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="address1" name="address1" placeholder="Witch Street" required aria-required="true"/>
+                <label for="address1">Address Line 1</label>
+            </div>
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="address2" name="address2" placeholder="G43 ÑA45" required aria-required="true"/>
+                <label for="address2">Address Line 2</label>
+            </div>
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="creditcard" name="creditcard" placeholder="nope" required aria-required="true"/>
+                <label for="address2">All your credit card information</label>
+                <p class="fs-5">(don't worry you can trust us with your credit card)</p>
+            </div>
+            <button type="button" class="btn btn-primary mb-3" onclick="onclickPurchase()">Purchase</button>
+        </form>
         `;
     } else {
         div.innerHTML = `
