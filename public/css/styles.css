@@ -69,10 +69,6 @@ html, body {
     padding: 0px;
     font-family: "EB Garamond";
 }
-.small-img {
-    width: 50%;
-}
-
 p, li {
     font-size: 1.5rem;
 }
@@ -102,6 +98,16 @@ a:hover {
 .secondary-fg { 
     color: var(--secondary-foreground); 
     background-color: var(--secondary); 
+}
+
+/* Images take up more of the screen on smaller screens */
+.small-img {
+    width: 90%;
+}
+@media (min-width: 768px) {
+	.small-img {
+	    width: 60%;
+	}
 }
 
 /* Ensure the footer is stuck at the bottom of the page */
@@ -158,6 +164,7 @@ footer {
         display: none !important;
     }
 }
+
 /* As the screen gets wider, checkout items should not take up all of it */
 @media (min-width: 768px) {
     .checkout {
